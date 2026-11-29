@@ -16,11 +16,89 @@ skill there.
 - 2026-11-18: Colours and components come only from v8 tokens and ui-web. No literal colours and no local copies of a
   component.
 
+## Layout and density (owner review of the Design Library, 2026-11-29)
+
+These come from the owner's review of the Design Library on Dev (RRDSCRUM-780 to 785). Each one has a browser or
+component test in the app that fails if it returns.
+
+- 2026-11-29: Page tabs are compact one-line tabs (underline for the current one) with a small count pill. They are
+  never two-row boxes and are never taller than 40px, so they do not compete with the primary action (RRDSCRUM-780).
+- 2026-11-29: A collection page has one toolbar row at desktop widths (1280px and wider): search, filter chips ending
+  in + More, the grid/list toggle, then the primary action at the right end. It wraps only on narrow screens
+  (RRDSCRUM-781).
+- 2026-11-29: Every empty state names the next action and offers it, for example a dashed box with an icon,
+  "0 screens uploaded" and "+ Add screen". Never a flat black or blank box that looks broken. It must be visible
+  against its card in Dark and Light (RRDSCRUM-782).
+- 2026-11-29: Metadata on cards and rows (category, Jira key, counts) is at least 12px and meets WCAG AA contrast
+  (4.5:1) in both themes. Use a tinted chip for the category and a chip for the Jira key, and put the progress text on
+  the same line as its bar (RRDSCRUM-783).
+- 2026-11-29: Side-menu and other labels never break inside a word. They wrap between words, or are cut with an
+  ellipsis that shows the full text on hover. Size the column for the longest label (RRDSCRUM-784).
+- 2026-11-29: Say each piece of context once. The page header holds the title and one subtitle line, and does not
+  repeat the workspace, product or project name that the top bar and breadcrumb already show (RRDSCRUM-785).
+
+## Review and detail pages (owner review, 2026-11-29)
+
+From the owner's review of Journey detail and Screen review on Dev (RRDSCRUM-787 to 802). Each has a test in the app.
+
+- 2026-11-29: A page about visual work shows visuals. Steps or items that have a screen show its thumbnail; those
+  without show a dashed empty box with the action to add one. Never only text rows or a bare "Open" link
+  (RRDSCRUM-787, 788).
+- 2026-11-29: A list of statuses is shown as one pill per status (for example "Default: Designed", "Empty: Missing"),
+  never as a run-on sentence (RRDSCRUM-789).
+- 2026-11-29: A sequence is numbered (1., 2., ...), shows its order with a connector, and is an ordered list for
+  screen readers (RRDSCRUM-791).
+- 2026-11-29: A detail page is reached and left through a breadcrumb ending in its own name, never a floating back
+  button (RRDSCRUM-792).
+- 2026-11-29: Headers are compact: no stacked empty blocks; the content starts within the first screen (RRDSCRUM-790).
+- 2026-11-29: Switchers (states, views, modes) are one compact row of pills, never stacks of full-width buttons
+  (RRDSCRUM-793).
+- 2026-11-29: Never repeat a group's label inside its rows (RRDSCRUM-794).
+- 2026-11-29: A review decision (Approve, Request changes) is always visible without scrolling; on a queue the list and
+  the review pane scroll independently, and approving moves to the next item ("Approve & Next", key A, arrows to step)
+  (RRDSCRUM-795, 800, 801).
+- 2026-11-29: A queue offers search, status filters with counts (defaulting to what needs action), grouping, Prev and
+  Next, and collapses groups that are done (RRDSCRUM-796, 798, 799).
+- 2026-11-29: Every action sits next to what it acts on; a bulk action names its scope, and batch approval still records
+  one approval per screen, pinned to its exact version, by the person who confirmed (RRDSCRUM-797, 802).
+
+## Galleries and filters (owner review of All screens, 2026-11-29)
+
+From the owner's review of the Design Library All screens tab on Dev (RRDSCRUM-809 to 813). Each has a test in the app.
+
+- 2026-11-29: Offer a filter once. A choice is never shown both as cards and as pills on the same page; segments are
+  one compact row of pills with counts, empty ones last and muted (RRDSCRUM-809).
+- 2026-11-29: A filter with more than 6 options is a dropdown with counts, not a grid of buttons. Search, filters, sort
+  and the view toggle share one toolbar row, and the first item is visible above the fold at 1280x800 (RRDSCRUM-810).
+- 2026-11-29: Any list of designs shows a thumbnail per item (or a dashed "no preview" box), with title, area chip,
+  status pill and one action, and numbered pages (RRDSCRUM-811).
+- 2026-11-29: Metadata of different kinds never shares one text run: the title is strongest, the area is a chip, the
+  status is a pill; in list view they sit in aligned columns (RRDSCRUM-812).
+- 2026-11-29: A fixed defect stays fixed on every page. Its guard checks every page and tab that shows the element, in
+  Dark and Light and at 1280 and 1440 wide, not only the page where it was first seen; a defect that comes back gets
+  its root cause written in Jira and a wider guard (RRDSCRUM-813 after RRDSCRUM-784).
+- 2026-11-29: A design preview is laid out at its designed width and scaled to fit, centred; it never reflows to its
+  container's width. Fullscreen fills the screen, limited by height on ultra-wide displays, and text stays readable
+  (RRDSCRUM-820).
+- 2026-11-29: Text and controls use scalable units (rem, em) and grow with browser zoom up to 200%; nothing outside a
+  design canvas may cancel browser zoom with px-only sizes, viewport units or a scale transform (RRDSCRUM-821).
+- 2026-11-29: Work pages (queues, galleries, tables, review) use the available width; only long-form reading text caps
+  its line length (RRDSCRUM-825).
+- 2026-11-29: Leaving a page to look at something and coming back restores the page as it was: tab, selection,
+  filters, scroll and zoom (RRDSCRUM-827).
+- 2026-11-29: Preview in Dev opens the real built screen; when a screen is not built yet the action is disabled with a
+  tooltip saying so, never a stand-in page (RRDSCRUM-826).
+
 ## Themes
 
 - 2026-11-28: Every design ships in both Dark and Light; both are drawn and checked before review. A draft in one theme
   is not ready.
 - 2026-11-28: The default theme is System (follows the device). This replaces "dark is the default" (RRDSCRUM-631).
+- 2026-11-29: The running app matches the approved Design System palette exactly; any difference between Dev and its
+  designs is a Bug. Colours exist only in `@buildproveship/tokens` as semantic properties (RRDSCRUM-823).
+- 2026-11-29: Users and customers can switch theme (palette, accent, Dark/Light/System) quickly with no reload; a
+  customer's brand colours can become a theme once they pass AA contrast. Themes are token sets only, never colours in
+  components (RRDSCRUM-824; the switcher UI waits for an approved design).
 
 ## Real data
 
@@ -55,3 +133,8 @@ skill there.
   Design Studio version in Dark and Light, then the build after the work he has put first.
 - 2026-11-28: The owner's written approval "as is" lets a draft be built: align it with these conventions, record the
   approval in Jira and `approvals.md`, build it. Issues found later become Bugs.
+- 2026-11-29: Design Studio must not make poor designs in the first place. An agent (or a future AI generator) builds a
+  new screen only from a page pattern taken from the owner's reference screenshots (collection, table, review-queue,
+  detail, overview, form), with colours only from tokens, and checks it itself in Dark, Light and with stress data
+  against the reference before it goes In review. `studio:put` refuses a screen that breaks any rule or has no
+  self-review screenshots; customers' own saves get warnings only (RRDSCRUM-803, RRDSCRUM-804).

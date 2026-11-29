@@ -20,4 +20,4 @@ helper; import shared code from `@buildproveship/test-management`, TDM `dev-fixt
 `@buildproveship/ui-web` or `@buildproveship/tokens`, never copy it; depend on published pinned versions only; never weaken
 a lint rule, test or guard to go green, and give every disable comment a reason; READMEs describe today's code.
 The check command is `sh scripts/check.sh` (ruff incl. PGH and BLE, mypy strict, vulture, pip-audit, unit tests);
-`pr.yml` runs it and `releaseready-guardrails` on every PR.
+`pr.yml` runs it and `buildproveship-guardrails` on every PR.
