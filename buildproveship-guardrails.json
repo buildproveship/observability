@@ -1,0 +1,8 @@
+{
+  "contractPaths": [
+    {
+      "path": "docs/contracts/tdm-listener-v1.md",
+      "reason": "Published v1 contract with the Test Data Management listener; the version is part of the contract name."
+    }
+  ]
+}
