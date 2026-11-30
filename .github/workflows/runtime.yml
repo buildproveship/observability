@@ -1,11 +1,11 @@
 # Docker runtime tests. Owner decision of 18 Nov 2026 (docs/decisions.md): the tests that start the pinned Prometheus
 # and the synthetic TDM listener fixture through Docker Compose run on demand and weekly, not on every pull request.
 # Runs on GitHub-hosted ubuntu-24.04 (owner decision of 20 Nov 2026) with its native Docker engine.
+# End-to-end tests run only by hand (owner rule, 30 Nov 2026, RRDPLAT-177): during a testing cycle or for an E2E ticket, with
+# "Run workflow". Never per pull request, on main or on a schedule: this workflow had a weekly cron until then.
 name: Runtime tests
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 18 * * 0" # weekly, Monday 02:00 Hong Kong time
 permissions:
   contents: read
   actions: read
