@@ -16,7 +16,7 @@ Copilot, local models and the product's Bedrock agents.
 
 Follow `skills/buildproveship-code-quality/SKILL.md` before writing code and before saying a change is done: no legacy
 or compatibility code without a named consumer; search PyPI, the standard library or the CLI before writing a
-helper; import shared code from `@buildproveship/test-management`, TDM `dev-fixtures`, `@buildproveship/config`,
+helper; import shared code from `@buildproveship/test-management`, TDM `dev-fixtures`, `@pamirascent/code-governance`,
 `@buildproveship/ui-web` or `@buildproveship/tokens`, never copy it; depend on published pinned versions only; never weaken
 a lint rule, test or guard to go green, and give every disable comment a reason; READMEs describe today's code.
 The check command is `sh scripts/check.sh` (ruff incl. PGH and BLE, mypy strict, vulture, pip-audit, unit tests);
