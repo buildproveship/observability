@@ -47,3 +47,23 @@ class PullRequestWorkflowTests(unittest.TestCase):
 
     def test_the_security_scan_is_skipped_for_docs_only_changes(self) -> None:
         self.assertIn(DOCS_ONLY, job_text(self.text, "security"))
+
+    def test_the_shared_config_is_the_pamirascent_package_at_a_pinned_version(
+        self,
+    ) -> None:
+        self.assertNotRegex(self.text, r"buildproveship/config|releaseready")
+        self.assertRegex(
+            self.text,
+            r"@pamirascent/code-governance@\d+\.\d+\.\d+ buildproveship-guardrails",
+        )
+
+
+class OldSharedConfigNameTests(unittest.TestCase):
+    def test_no_tracked_config_names_the_old_package(self) -> None:
+        root = WORKFLOW.parent.parent.parent
+        old = re.compile(
+            r"@?(buildproveship|releaseready)/config|releaseready-guardrails"
+        )
+        for name in ("renovate.json", "AGENTS.md", "CLAUDE.md", "docs/decisions.md"):
+            text = (root / name).read_text(encoding="utf-8")
+            self.assertIsNone(old.search(text), f"{name} names the old package")
