@@ -45,7 +45,7 @@ helper; import shared code from `@buildproveship/test-management`, TDM `dev-fixt
 `@buildproveship/ui-web` or `@buildproveship/tokens`, never copy it; depend on published pinned versions only; never weaken
 a lint rule, test or guard to go green, and give every disable comment a reason; READMEs describe today's code.
 The check command is `sh scripts/check.sh` (ruff incl. PGH and BLE, mypy strict, vulture, pip-audit, unit tests);
-`pr.yml` runs it and `buildproveship-guardrails` on every PR.
+`npm run check` runs it and `buildproveship-guardrails`; the husky pre-push hook runs `npm run check` (RRDPLAT-187; no PR CI).
 
 ## Defects we don't create
 
@@ -66,7 +66,7 @@ The rules come from the defects found in the 18 Nov 2026 cross-repo review. The 
 
 ## Merging
 
-- Never merge with a red or missing `pr.yml`.
+- Merge only after pre-push `npm run check` passed on the head you merge.
 - The owner's local `merge-guard.sh` is the merge gate.
 - `main` is protected by the required `checks` job.
 
@@ -75,4 +75,11 @@ The rules come from the defects found in the 18 Nov 2026 cross-repo review. The 
 - Rules for people and agents: [How we work](https://noisegatemusicstudios.atlassian.net/wiki/spaces/RRDOCS/pages/27328513) and [Reuse first](https://noisegatemusicstudios.atlassian.net/wiki/spaces/RRDOCS/pages/27230233).
 - Read only the ticket's **Agent brief** first ([template](https://noisegatemusicstudios.atlassian.net/wiki/spaces/RRDOCS/pages/26411190): Goal, Files, Done when, Blocked by/Reuses, Model); history and background are in the comments.
 - Before you create a ticket, a branch or a helper, search Jira and the Reuse first list, then extend or link what exists.
-- Fetch and rebase on `origin/main` before every push, open the pull request as a draft only while local checks run, then mark it ready for review in the same turn once they pass so CI starts (CI skips drafts), and run the checks locally before CI.
+- Fetch and rebase on `origin/main` before every push; pre-push runs `npm run check`.
+
+## Git hooks are the gate (all agents)
+
+- There is no pull-request CI. The husky hooks are the gate: pre-commit runs lint-staged (cached Prettier and ESLint on the staged files) and gitleaks; pre-push runs `npm run check`.
+- Never bypass a hook: no `--no-verify`, no `git commit -n`, no `HUSKY=0`, no `core.hooksPath` override. Claude Code refuses these commands through `.claude/settings.json`; every other agent (Codex, Copilot, local models) follows the same rule. If a hook fails, fix the cause; if the hook itself looks wrong, stop and say so.
+- Merge your own PR only after pre-push `npm run check` passed on the branch head you are merging. Hold it with the `do-not-merge` label until then. A history-preserving move uses a merge commit (`needs-merge-commit`).
+- Renovate runs once a month. Check its PR out on the Mac and run `npm run check` before merging; it never automerges.

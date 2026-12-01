@@ -1,0 +1,18 @@
+{
+  "name": "observability",
+  "private": true,
+  "description": "Node tooling only: the shared git hooks and guardrails from @pamirascent/code-governance. The code is Python (pyproject.toml).",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "prepare": "buildproveship-hooks install",
+    "check": "sh scripts/check.sh && npm run check:guardrails",
+    "check:guardrails": "buildproveship-guardrails"
+  },
+  "devDependencies": {
+    "@pamirascent/code-governance": "^14.2.0"
+  },
+  "type": "module",
+  "prettier": "@pamirascent/code-governance/prettier"
+}
