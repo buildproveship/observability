@@ -11,7 +11,7 @@
     "check:guardrails": "buildproveship-guardrails"
   },
   "devDependencies": {
-    "@pamirascent/code-governance": "^14.2.0"
+    "@pamirascent/code-governance": "^14.3.0"
   },
   "type": "module",
   "prettier": "@pamirascent/code-governance/prettier"
