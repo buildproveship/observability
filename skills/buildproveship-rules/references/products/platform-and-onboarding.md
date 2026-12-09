@@ -47,8 +47,18 @@ Sign-up, sign-in, account recovery, the five onboarding steps, the Products swit
   recovery screens, footers on the card's bottom edge, arrowed primaries, Google, LinkedIn and GitHub on both tabs, an
   invite code or link field, Create project that finishes on the server, and the current Dev pill with a live
   12-character meter on Set your password (RRDSCRUM-961, 962, 963).
+- 2026-12-06: The approved website sign-in and sign-up pages (RRDSCRUM-1095) are the only designs for those two
+  pages. Their error states (wrong password, too many tries, not verified, no connection and the rest) are added as
+  new versions of the website screens, and the older portal signin and signup screens are retired; verify, setup and
+  complete stay (owner decision, RRDSCRUM-1148).
 
 ## Where things are
 
 - Dev: http://127.0.0.1:33336, Cognito pool `ap-south-1_LFrjGruGB`; start only through the repo script (RRDSCRUM-768).
+- Dev on 33336 always shows the last good build of main (owner, 3 Dec 2026, RRDPLAT-192): on the owner's Mac the Dev
+  keeper (`ops/dev/dev-keeper.sh`, launchd agents `com.buildproveship.dev-main*`) runs it, restarts it and rebuilds it
+  after merges, switching only to a build that passed. Agents never stop, restart, rebuild or kill it, never
+  `pkill`/`killall` by name, never touch the keeper home (`~/.buildproveship/dev-main`), and run their own previews on
+  33337 and up (`npm run dev` picks one). Enforced by the Dev scripts' keeper guards and `.claude/settings.json` deny
+  rules in buildproveship.
 - E2E scenarios: buildproveship-product-tests, feature tree `portal-and-onboarding`.
