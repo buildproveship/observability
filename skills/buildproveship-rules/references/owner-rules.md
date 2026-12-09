@@ -4,6 +4,10 @@ These apply to every product and every agent. Product files add to them.
 
 ## Order of work
 
+- 2026-12-04: Release proof MVP first: import tests, run with evidence, sign off a release, share a release proof link
+  (one generic share-link service), plus self-serve login and a Stripe payment link. It replaces the 30 Nov roadmap;
+  Design Studio and design-preview work wait until launch. The dashboard engine continues alongside, proved first on
+  our own Test Management data (RRDSCRUM-1044).
 - 2026-11-28: Work in this order, and remind the owner if he asks for something out of order: preview every design in
   Design Studio In review; preview them with stress data; fix the designs; fix onboarding; check the tests; the owner
   reviews and approves the tests; correct the implementations; finish Dev onboarding with automated E2E on Dev; then
@@ -46,6 +50,10 @@ These apply to every product and every agent. Product files add to them.
   branch needs a new owner decision, and only if two versions ever need support at once (RRDPLAT-190).
 - 2026-12-02: Unfinished work is merged behind a feature flag, off by default, instead of living on a long-running branch
   (RRDPLAT-190).
+- 2026-12-05: Agents push their own branches and merge their own PRs once pre-push passes, without handing the push or
+  merge to the owner. Never `--admin`, never a force-push or push to `main`, never a secret, never a local `terraform
+apply` or `destroy`. The one-tap human gate stays only for Prod deploys and Terraform applies, and an agent never
+  approves either (RRDPLAT-191).
 
 ## End-to-end tests
 
@@ -78,6 +86,36 @@ These apply to every product and every agent. Product files add to them.
   check's window sizes and zoom. Approving a design makes it the baseline; only the design owner accepts a difference,
   never an agent. The same applies to customers' designs (RRDSCRUM-836).
 
+## Official SDKs and libraries
+
+Applies to every agent. The guards that enforce these rules, and which rules also go into the rules the product
+gives customers' coding agents, are proposed in `docs/official-sdk-guards.md` in pamirascent/code-governance and wait
+for the owner (RRDPLAT-210).
+
+- 2026-12-06: Always use the official SDK, library or supported method; never custom code for a job one already does.
+  Before writing a client, parser, auth flow, crypto envelope, router, wait loop or digest, name in the PR the official
+  option you checked. Custom code found doing such a job is logged as a Bug for repair, with a guard (owner,
+  RRDPLAT-210).
+- 2026-12-06: Cloud and code-host APIs go through their SDKs (AWS SDK v3 / boto3, Octokit), never `aws`, `gh`, `az`
+  or `gcloud` run from application code (RRDSCRUM-1120, RRDPLAT-205, RRDPLAT-209).
+- 2026-12-06: Sign-in uses a certified library: Amplify Auth or `openid-client` for OAuth, PKCE and OIDC; Cognito
+  tokens are verified with `aws-jwt-verify`, other JWTs with `jose`. Never hand-build an authorize URL, token
+  request, PKCE challenge, claim check or token decode (RRDSCRUM-1121, RRDSCRUM-1122).
+- 2026-12-06: One client per external API, from the vendor's SDK or generated from the vendor's own OpenAPI spec, with
+  the SDK's own retry and rate-limit handling; webhooks are verified with the vendor's package (RRDSCRUM-363,
+  RRDSCRUM-1123).
+- 2026-12-06: Inputs are validated against the contract (OpenAPI with Ajv) or a zod schema, never with hand-written
+  key lists and `typeof` chains (RRDSCRUM-1124).
+- 2026-12-06: Formats are parsed with a maintained library (`csv-parse`, `yaml`, `@cucumber/gherkin`,
+  `@atlaskit/adf-utils`), never a hand-written parser (RRDPLAT-205, RRDSCRUM-1123).
+- 2026-12-06: Web pages route through `react-router`, never hand-written `hashchange` listeners (RRDSCRUM-1125).
+- 2026-12-06: Browser tests wait with Playwright's auto-waiting, web-first assertions, `expect.poll`, `toPass` and
+  `page.clock`, never `waitForTimeout`, sleeps or hand poll loops (RRDPLAT-206).
+- 2026-12-06: A digest of structured data uses RFC 8785 canonical JSON (`canonicalDigest` from test-management, or
+  `canonicalize`), never `JSON.stringify` of an object or a hand-written canonicaliser (RRDPLAT-207).
+- 2026-12-06: Encryption uses a standard envelope (jose JWE, or AWS KMS), never a hand-composed cipher format
+  (RRDTDM-42).
+
 ## Jira tickets
 
 - 2026-11-29: Every Jira ticket (RRDSCRUM, RRDTM, RRDTDM, RRDINS, BPS, RRDPLAT, RRDAPI, RRDWEB, RRDMOBILE, RRDPT)
@@ -88,6 +126,11 @@ These apply to every product and every agent. Product files add to them.
   clients) or `product-platform` (CI, infrastructure, repos, brand, agents; cross-cutting). Work that also touches
   other products adds an `also-<product>` label for each, for example `also-jira-app`. Never invent another product
   label; ask the owner first. The "Open tickets with no product" filter must stay empty.
+- 2026-12-06: Each product has its own Jira space; create a ticket in its product's space (RRDPLAT-218). Portal
+  `RRDSCRUM`, Platform `RRDPLAT`, Test Management `RRDTM`, Test Data `RRDTDM`, Insights `RRDINS`, Design Studio `BPSDS`,
+  Runs and Evidence `BPSRUN`, Jira App `BPSJIRA`, QA Community `BPSCOM`, Code Quality `BPSCQ`, Custom Apps `BPSAPP`,
+  Visual Testing `BPSVT`. The product label stays. Open tickets moved on 6 Dec 2026 and their old keys redirect; the
+  old-to-new key map is in Confluence (RRDOCS). Done tickets stay in their old space as history.
 
 ## Brand and wording
 
@@ -106,8 +149,15 @@ These apply to every product and every agent. Product files add to them.
   (RRDSCRUM-768).
 - 2026-11-27: Lean hosting: one small server per environment behind Cloudflare, no open ports. Production only at the
   first customer, in its own AWS account.
-- 2026-11-28: Production at launch: sign-up is feature-flagged off; people who try are asked to email us; we create the
-  account and send a temporary password. Sign-in works.
+- 2026-12-04: Production at launch has self-serve sign-up with a 14-day trial, no card, rate-limited (RRDSCRUM-1059).
+  Replaces the 28 Nov "sign-up off, email us" plan. Payment is a Stripe link (RRDSCRUM-1060).
+- 2026-12-04: Fix UAT first, then build Production as a copy of it from the same modules (RRDPLAT-118, RRDPLAT-11).
+- 2026-12-04: The UAT and Production server may start in any Mumbai zone and on any of t4g.micro, t4g.small (ARM) or
+  t3a.micro (x86), tried in that order; the app images are built for ARM and x86 (RRDPLAT-118, after AWS refused
+  t4g.micro in one pinned zone from 30 Nov to 4 Dec). Replaces "one t4g.micro".
+- 2026-12-05: An owner approval never keeps a runner waiting and wastes no CI time or cost: a Terraform apply opens an
+  approval issue and ends, and Rahul's own "approve" comment, whenever he gets to it, runs the apply of the plan he saw
+  (RRDPLAT-118, after two 30-minute polling windows passed unseen). Replaces the 30 Nov polling approval for Terraform.
 
 ## E2E runs
 

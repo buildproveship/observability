@@ -53,6 +53,21 @@ or Wix without Jira or technical knowledge.
 - 2026-12-02: The second opinion and variants run on AWS Bedrock (Claude Sonnet 5.5 for the review and mockup, Amazon
   Nova Pro for variants), metered from each plan's AI quota through the AI gateway, with the provider kept swappable;
   the owner will revisit the choice (RRDSCRUM-980).
+- 2026-12-02: Customers build screens from our component library first and use AI only for what it cannot cover, to save
+  their AI quota. The library grows slowly over time from `@buildproveship/ui-web` and the page patterns, one source and
+  never copied: a component enters only through ui-web with an owner-approved design. Design Studio offers a component
+  picker, composes AI output from library components first, and shows the quota used and saved (RRDSCRUM-995 to 999).
+
+- 2026-12-02: Brand and Data sources belong to the workspace and work with no design project; New from Jira starts a
+  design project itself (name, Jira site, tickets, requirements summary, Propose screens). A page that needs a project
+  shows its own next step, never "Back to Design Studio" (RRDSCRUM-1031, 1033, 1038).
+- 2026-12-02: Design Studio pages follow Google's high-fidelity mockups (owner standing decision; only WCAG AA may
+  darken a colour, keeping its hue); our logo, top bar and left nav never change. A replaced look stays as a named
+  alternative, nothing deleted (RRDSCRUM-1030 to 1038).
+- 2026-12-06: A start-up migration of saved versions (such as the bps- rename) copies only what keeps the current
+  screens drawn correctly, never every version a wider "in use" list finds, so it always fits the 100-per-kind limit.
+  Before its PR merges it is dry-run on a VACUUM INTO copy of the real Dev store, and a refusal names its counts
+  (RRDSCRUM-1169, after a Dev start was blocked by 27 needless successors).
 
 ## Where things are
 
