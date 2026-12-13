@@ -13,7 +13,7 @@ import contextlib
 import os
 import time
 from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 CASES = (
     "available",
@@ -71,4 +71,4 @@ if __name__ == "__main__":
     # The fixture container only joins the internal-only probes network.
     listen = ("0.0.0.0", 3102)  # noqa: S104 -- container-internal listener
     handler = handler_for(os.environ.get("FIXTURE_CASE", "available"))
-    ThreadingHTTPServer(listen, handler).serve_forever()
+    HTTPServer(listen, handler).serve_forever()

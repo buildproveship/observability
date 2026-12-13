@@ -1,0 +1,17 @@
+{
+  ".claude/skills/buildproveship-code-quality/SKILL.md": {
+    "retired-reference": 1
+  },
+  "pyproject.toml": {
+    "retired-reference": 1
+  },
+  "skills/buildproveship-code-quality/SKILL.md": {
+    "retired-reference": 1
+  },
+  "skills/buildproveship-code-quality/references/shared-sources.md": {
+    "retired-reference": 1
+  },
+  "skills/buildproveship-code-quality/references/smell-to-fix.md": {
+    "retired-reference": 2
+  }
+}
