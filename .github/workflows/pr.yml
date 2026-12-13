@@ -1,0 +1,76 @@
+name: Linux PR check
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: linux-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    name: ci / ci
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Identify documentation-only changes
+        id: paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COUNT: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          # Compare immutable revisions. Missing or truncated file lists run the full gate.
+          if gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$HEAD_SHA" |
+            jq -e --arg count "$COUNT" '
+              def doc: endswith(".md") or startswith("docs/") or . == "LICENSE";
+              (.files | length > 0 and (length | tostring) == $count) and
+              all(.files[]; (.filename | doc) and ((.previous_filename // .filename) | doc))
+            ' >/dev/null; then
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.paths.outputs.docs != 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.paths.outputs.docs != 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        if: steps.paths.outputs.docs != 'true'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.paths.outputs.docs != 'true'
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: uv-0.13.15-${{ runner.arch }}-${{ hashFiles('uv.lock') }}
+      - run: pipx install uv==0.13.15
+        if: steps.paths.outputs.docs != 'true'
+      - run: uv sync --locked
+        if: steps.paths.outputs.docs != 'true'
+      - name: Check architecture against the PR base
+        if: steps.paths.outputs.docs != 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git cat-file -e "$BASE_SHA^{commit}"
+          # Only the adoption commit may seed debt from relocated shared skill examples.
+          if [[ "$BASE_SHA" == "d3e25b94bbb7f528df862279b111bf73baf401c6" ]]; then
+            echo 'db381e0c4f66050f44b5de0d72ca0363e8fc440559ad4e577cc63dc57e4dd6fb  .bps-arch-baseline.json' | sha256sum -c -
+            node_modules/.bin/bps-arch-guard
+          else
+            node_modules/.bin/bps-arch-guard --base "$BASE_SHA"
+          fi
+      - name: Run repository checks
+        if: steps.paths.outputs.docs != 'true'
+        run: npm run check

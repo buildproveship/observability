@@ -8,11 +8,20 @@
   "scripts": {
     "prepare": "buildproveship-hooks install",
     "check": "sh scripts/check.sh && npm run check:guardrails",
-    "check:guardrails": "buildproveship-guardrails"
+    "check:guardrails": "buildproveship-guardrails",
+    "check:arch": "bps-arch-guard"
   },
   "devDependencies": {
-    "@pamirascent/code-governance": "^14.31.0"
+    "@pamirascent/code-governance": "^14.32.0",
+    "prettier": "^3.10.1"
   },
   "type": "module",
-  "prettier": "@pamirascent/code-governance/prettier"
+  "prettier": "@pamirascent/code-governance/prettier",
+  "buildproveship-hooks": {
+    "push-policy": "hosted-merge-gate",
+    "hosted-status-check": "ci / ci",
+    "pre-commit": [
+      "node node_modules/@pamirascent/code-governance/guardrails/arch-cli.js --staged"
+    ]
+  }
 }
