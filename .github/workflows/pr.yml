@@ -51,10 +51,18 @@ jobs:
         with:
           path: |
             ~/.cache/uv
-            ~/.cache/pip
-          key: uv-0.13.15-${{ runner.arch }}-${{ hashFiles('uv.lock') }}
-      - run: pipx install uv==0.13.15
+            ~/.cache/uv-tool
+          key: uv-tool-0.13.15-linux-${{ runner.arch }}-${{ hashFiles('uv.lock') }}
+      - name: Restore or install pinned uv
         if: steps.paths.outputs.docs != 'true'
+        run: |
+          set -euo pipefail
+          tool="$HOME/.cache/uv-tool"
+          if [[ ! -x "$tool/bin/uv" ]]; then
+            python3 -m pip install --only-binary=:all: --target "$tool" uv==0.13.15
+          fi
+          "$tool/bin/uv" --version | grep -E '^uv 0[.]13[.]15( |$)'
+          echo "$tool/bin" >> "$GITHUB_PATH"
       - run: uv sync --locked
         if: steps.paths.outputs.docs != 'true'
       - name: Check architecture against the PR base
